@@ -11,10 +11,17 @@
     <section>    页面里的一个大区块
     class="…"    给元素起名字，style.css 靠这个名字来给它上样式
   像这样被 <!- - 和 - -> 包住的文字是"注释"，只给人看，浏览器会忽略。
-  改完保存，在浏览器里刷新就能看到效果。
+
+  【中英文切换是怎么做的】
+    每段文字都写了两份，紧挨着放：
+      class="en" 的是英文版，class="zh" 的是中文版。
+    最外层 <html> 上有一个 data-lang="en"（或 "zh"）。
+    style.css 里有一条规则：data-lang 是 en 时把所有 .zh 藏起来，反之亦然。
+    右上角的按钮被点击时，script.js 把 data-lang 在 en 和 zh 之间切换。
+    所以以后改内容，记得英文和中文两份都要改。
   ============================================================
 -->
-<html lang="en">
+<html lang="en" data-lang="en">   <!-- data-lang="en" 表示默认显示英文 -->
 
 <head>
   <!-- head 里的东西不显示在页面上，是给浏览器和搜索引擎看的设置 -->
@@ -23,6 +30,7 @@
   <title>Justin Zhao Dingjia · NUS Electrical Engineering</title>          <!-- 浏览器标签页上的文字 -->
   <meta name="description" content="Justin Zhao Dingjia, Electrical Engineering undergraduate at the National University of Singapore, interested in robotics and embodied AI.">  <!-- 搜索结果里显示的简介 -->
   <link rel="stylesheet" href="style.css">                 <!-- 引入样式文件 style.css -->
+  <script src="script.js" defer></script>                  <!-- 引入脚本文件 script.js（负责语言切换）；defer = 等页面内容加载完再运行 -->
 </head>
 
 <body>
@@ -30,28 +38,39 @@
   <!-- ========== 顶部导航栏 ========== -->
   <!-- href="#about" 表示跳到本页里 id="about" 的那个区块 -->
   <nav class="nav">
-    <a class="nav-name" href="#top">Justin Zhao</a>
+    <a class="nav-name" href="#top"><span class="en">Justin Zhao</span><span class="zh">赵玎佳</span></a>
     <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#education">Education</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
+      <a href="#about"><span class="en">About</span><span class="zh">简介</span></a>
+      <a href="#education"><span class="en">Education</span><span class="zh">教育</span></a>
+      <a href="#experience"><span class="en">Experience</span><span class="zh">实习</span></a>
+      <a href="#projects"><span class="en">Projects</span><span class="zh">项目</span></a>
+      <a href="#skills"><span class="en">Skills</span><span class="zh">技能</span></a>
+      <a href="#contact"><span class="en">Contact</span><span class="zh">联系</span></a>
     </div>
+    <!-- 语言切换按钮：英文页面上显示"中文"，中文页面上显示"EN" -->
+    <button class="lang-btn" id="lang-btn" type="button" aria-label="Switch language / 切换语言">
+      <span class="en">中文</span><span class="zh">EN</span>
+    </button>
   </nav>
 
-  <!-- ========== 页头：名字和一句话介绍 ========== -->
+  <!-- ========== 页头：名字、照片和一句话介绍 ========== -->
   <header class="hero" id="top">
     <!-- hero-top 把"文字"和"照片"并排放：左边文字，右边照片（手机上会变成上下排） -->
     <div class="hero-top">
       <div class="hero-text">
-        <p class="hero-label">Electrical Engineering · National University of Singapore</p>
-        <h1>Justin Zhao Dingjia <span class="zh-name">赵玎佳</span></h1>
-        <p class="hero-intro">
+        <p class="hero-label en">Electrical Engineering · National University of Singapore</p>
+        <p class="hero-label zh">电气工程 · 新加坡国立大学</p>
+
+        <h1 class="en">Justin Zhao Dingjia <span class="alt-name">赵玎佳</span></h1>
+        <h1 class="zh">赵玎佳 <span class="alt-name">Justin Zhao Dingjia</span></h1>
+
+        <p class="hero-intro en">
           I am a second-year Electrical Engineering undergraduate at NUS, working towards
           robotics and embodied AI. I like building things that sense and move: embedded
           firmware, sensor systems, and the hardware behind autonomous driving.
+        </p>
+        <p class="hero-intro zh">
+          我是新加坡国立大学电气工程专业的大二本科生，方向是机器人和具身智能。我喜欢做能感知、能动起来的东西：嵌入式固件、传感器系统，以及智能驾驶背后的硬件。
         </p>
       </div>
       <!-- 照片：src 是图片文件名，alt 是图片加载不出来时显示的文字。
@@ -61,10 +80,22 @@
 
     <!-- 几个关键信息，做成一排小卡片 -->
     <ul class="facts">
-      <li><span class="fact-value">4.69 / 5.00</span><span class="fact-label">Cumulative GPA</span></li>
-      <li><span class="fact-value">Robotics</span><span class="fact-label">Planned specialisation</span></li>
-      <li><span class="fact-value">Applied AI</span><span class="fact-label">Planned minor</span></li>
-      <li><span class="fact-value">May 2029</span><span class="fact-label">Expected graduation</span></li>
+      <li>
+        <span class="fact-value">4.69 / 5.00</span>
+        <span class="fact-label en">Cumulative GPA</span><span class="fact-label zh">累计 GPA</span>
+      </li>
+      <li>
+        <span class="fact-value en">Robotics</span><span class="fact-value zh">机器人</span>
+        <span class="fact-label en">Planned specialisation</span><span class="fact-label zh">计划专精方向</span>
+      </li>
+      <li>
+        <span class="fact-value en">Applied AI</span><span class="fact-value zh">应用人工智能</span>
+        <span class="fact-label en">Planned minor</span><span class="fact-label zh">计划辅修</span>
+      </li>
+      <li>
+        <span class="fact-value en">May 2029</span><span class="fact-value zh">2029 年 5 月</span>
+        <span class="fact-label en">Expected graduation</span><span class="fact-label zh">预计毕业</span>
+      </li>
     </ul>
   </header>
 
@@ -72,17 +103,25 @@
 
     <!-- ========== About ========== -->
     <section id="about">
-      <h2>About</h2>
-      <p>
+      <h2><span class="en">About</span><span class="zh">简介</span></h2>
+
+      <p class="en">
         My interests are robotics, embodied AI, autonomous driving hardware and embedded
         systems. In summer 2026 I interned at Great Wall Motor, where I tested automotive
         LiDARs from three suppliers and delivered the comparison report used for the
         department's selection. At NUS I have led course project teams and written
         firmware for STM32 and Arduino platforms.
       </p>
-      <p>
+      <p class="en">
         I plan to pursue graduate research in robotics after my degree, and I am looking
         for opportunities to join a research group as an undergraduate.
+      </p>
+
+      <p class="zh">
+        我感兴趣的方向是机器人、具身智能、智能驾驶硬件和嵌入式系统。2026 年夏天我在长城汽车实习，实测了三家供应商的车载激光雷达，并交付了供部门选型参考的对比报告。在新加坡国立大学，我带过课程项目团队，也写过 STM32 和 Arduino 平台的固件。
+      </p>
+      <p class="zh">
+        本科毕业后我计划继续读研，做机器人方向的研究，目前也在寻找本科阶段进入课题组的机会。
       </p>
     </section>
 
@@ -91,56 +130,71 @@
          标题行（左边名称，右边时间）+ 副标题 + 要点列表。
          以后要新增一条，复制一整个 <article>…</article> 再改里面的字就行 -->
     <section id="education">
-      <h2>Education</h2>
+      <h2><span class="en">Education</span><span class="zh">教育经历</span></h2>
 
       <article class="entry">
         <div class="entry-head">
-          <h3>National University of Singapore</h3>
-          <span class="entry-date">Aug 2025 – May 2029 (expected)</span>
+          <h3><span class="en">National University of Singapore</span><span class="zh">新加坡国立大学</span></h3>
+          <span class="entry-date"><span class="en">Aug 2025 – May 2029 (expected)</span><span class="zh">2025.08 – 2029.05（预计）</span></span>
         </div>
-        <p class="entry-sub">B.Eng. (Electrical Engineering), Honours</p>
-        <ul>
+        <p class="entry-sub en">B.Eng. (Electrical Engineering), Honours</p>
+        <p class="entry-sub zh">电气工程 荣誉工学学士</p>
+        <ul class="en">
           <li>GPA 4.69 / 5.00 (Highest Distinction threshold: 4.50).</li>
           <li>Planned Robotics Specialisation and Minor in Applied AI.</li>
           <li>Coursework: EE Principles and Practice I &amp; II (A, A), Engineering Calculus (A);
               in progress: Microcontroller Programming, Signals and Systems, Machine Learning.</li>
         </ul>
-      </article>
-
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Zhejiang University</h3>
-          <span class="entry-date">Summer 2026</span>
-        </div>
-        <p class="entry-sub">Summer school, credits transferred to NUS</p>
-        <ul>
-          <li>Digital Logic Circuits and Engineering Electromagnetics.</li>
+        <ul class="zh">
+          <li>GPA 4.69 / 5.00（最高荣誉等级线为 4.50）。</li>
+          <li>计划修读机器人专精方向（Robotics Specialisation）和应用人工智能辅修（Minor in Applied AI）。</li>
+          <li>课程：电气工程原理与实践 I、II（A、A），工程微积分（A）；在读：微控制器编程、信号与系统、机器学习。</li>
         </ul>
       </article>
 
       <article class="entry">
         <div class="entry-head">
-          <h3>Zhicheng Private School, Singapore</h3>
+          <h3><span class="en">Zhejiang University</span><span class="zh">浙江大学</span></h3>
+          <span class="entry-date"><span class="en">Summer 2026</span><span class="zh">2026 年暑期</span></span>
+        </div>
+        <p class="entry-sub en">Summer school, credits transferred to NUS</p>
+        <p class="entry-sub zh">暑期学校，学分已转入新加坡国立大学</p>
+        <ul class="en">
+          <li>Digital Logic Circuits and Engineering Electromagnetics.</li>
+        </ul>
+        <ul class="zh">
+          <li>数字逻辑电路、工程电磁学。</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3><span class="en">Zhicheng Private School, Singapore</span><span class="zh">新加坡志成学院</span></h3>
           <span class="entry-date">2023 – 2024</span>
         </div>
-        <p class="entry-sub">Cambridge A-Level · Principal's Scholarship (SGD 80,000)</p>
-        <ul>
+        <p class="entry-sub en">Cambridge A-Level · Principal's Scholarship (SGD 80,000)</p>
+        <p class="entry-sub zh">剑桥 A-Level · 校长奖学金（80,000 新元）</p>
+        <ul class="en">
           <li>A* in Mathematics, Accounting and Chinese; A in Physics.</li>
+        </ul>
+        <ul class="zh">
+          <li>数学、会计、中文 A*；物理 A。</li>
         </ul>
       </article>
     </section>
 
     <!-- ========== Experience ========== -->
     <section id="experience">
-      <h2>Experience</h2>
+      <h2><span class="en">Experience</span><span class="zh">实习经历</span></h2>
 
       <article class="entry">
         <div class="entry-head">
-          <h3>Great Wall Motor Company Limited</h3>
-          <span class="entry-date">May 2026 – Jun 2026</span>
+          <h3><span class="en">Great Wall Motor Company Limited</span><span class="zh">长城汽车股份有限公司</span></h3>
+          <span class="entry-date"><span class="en">May 2026 – Jun 2026</span><span class="zh">2026.05 – 2026.06</span></span>
         </div>
-        <p class="entry-sub">Development Intern, Intelligent Driving Platform</p>
-        <ul>
+        <p class="entry-sub en">Development Intern, Intelligent Driving Platform</p>
+        <p class="entry-sub zh">开发实习生 · 智驾平台</p>
+        <ul class="en">
           <li>Supported LiDAR selection: tested products from three suppliers with a Linux
               point-cloud viewer, comparing detection range, point-cloud density and field of view.</li>
           <li><strong>Independently delivered a product comparison report on three LiDAR suppliers</strong>
@@ -148,76 +202,100 @@
           <li>Acted as technical contact for all three suppliers; visited an upstream
               supplier's factory and cleanroom.</li>
         </ul>
+        <ul class="zh">
+          <li>参与车载激光雷达选型：在 Linux 环境下用点云查看系统实测三家供应商的产品，对比探测距离、点云密度和视场角。</li>
+          <li><strong>独立交付三家激光雷达供应商的产品对比报告</strong>，供部门选型决策参考。</li>
+          <li>负责与三家供应商的技术对接；参观了一家上游供应商的工厂和无尘车间。</li>
+        </ul>
       </article>
     </section>
 
     <!-- ========== Projects ========== -->
     <!-- 以后做了 UROP、新的课程项目，就在这里加新的 <article> -->
     <section id="projects">
-      <h2>Projects</h2>
+      <h2><span class="en">Projects</span><span class="zh">项目经历</span></h2>
 
       <article class="entry">
         <div class="entry-head">
-          <h3>Embedded "Drone" Firmware on STM32</h3>
-          <span class="entry-date">Aug 2026 – Nov 2026</span>
+          <h3><span class="en">Embedded "Drone" Firmware on STM32</span><span class="zh">STM32 嵌入式"无人机"固件</span></h3>
+          <span class="entry-date"><span class="en">Aug 2026 – Nov 2026</span><span class="zh">2026.08 – 2026.11</span></span>
         </div>
-        <p class="entry-sub">EE2028 course project · Team of 2</p>
-        <ul>
+        <p class="entry-sub en">EE2028 course project · Team of 2</p>
+        <p class="entry-sub zh">EE2028 课程项目 · 2 人小组</p>
+        <ul class="en">
           <li>Developed all firmware in C on an STM32 (ARM Cortex-M4): sensor data acquisition,
               serial telemetry, alerts and interrupt-driven mode switching.</li>
           <li>Built flip detection from gyroscope and accelerometer data and fixed missed
               detections through testing; added a buzzer extension and led the demo.</li>
         </ul>
-        <!-- 标签：这个项目用到的技术 -->
+        <ul class="zh">
+          <li>用 C 语言在 STM32（ARM Cortex-M4）上编写了全部固件：传感器数据采集、串口遥测、报警，以及由中断驱动的模式切换。</li>
+          <li>基于陀螺仪和加速度计数据实现翻转检测，并通过测试修复了漏检问题；加装了蜂鸣器扩展，并负责现场演示。</li>
+        </ul>
+        <!-- 标签：这个项目用到的技术（技术名词中英文一样，所以只写一份） -->
         <p class="tags"><span>STM32</span><span>C</span><span>I2C</span><span>UART</span><span>Interrupts</span></p>
       </article>
 
       <article class="entry">
         <div class="entry-head">
-          <h3>Smart Parking Gate System</h3>
-          <span class="entry-date">Mar 2026 – Apr 2026</span>
+          <h3><span class="en">Smart Parking Gate System</span><span class="zh">智能停车闸机系统</span></h3>
+          <span class="entry-date"><span class="en">Mar 2026 – Apr 2026</span><span class="zh">2026.03 – 2026.04</span></span>
         </div>
-        <p class="entry-sub">EE2111A course project · Team Leader, team of 6</p>
-        <ul>
+        <p class="entry-sub en">EE2111A course project · Team Leader, team of 6</p>
+        <p class="entry-sub zh">EE2111A 课程项目 · 团队负责人，6 人团队</p>
+        <ul class="en">
           <li>Led a team of six on design, task allocation and progress; wrote and debugged
               the main Arduino program.</li>
           <li>Integrated ultrasonic and IR sensors, a motor driver and an LCD for vehicle
               detection, gate control and capacity alerts.</li>
+        </ul>
+        <ul class="zh">
+          <li>带领 6 人团队完成方案设计、任务分工和进度管理；编写并调试 Arduino 主程序。</li>
+          <li>整合超声波和红外传感器、电机驱动和 LCD，实现车辆检测、闸机控制和车位已满提示。</li>
         </ul>
         <p class="tags"><span>Arduino</span><span>C++</span><span>Sensors</span><span>Motor control</span></p>
       </article>
 
       <article class="entry">
         <div class="entry-head">
-          <h3>Other Course Projects</h3>
-          <span class="entry-date">Aug 2025 – Dec 2025</span>
+          <h3><span class="en">Other Course Projects</span><span class="zh">其他课程项目</span></h3>
+          <span class="entry-date"><span class="en">Aug 2025 – Dec 2025</span><span class="zh">2025.08 – 2025.12</span></span>
         </div>
         <p class="entry-sub">EE1111A / EG1311</p>
-        <ul>
+        <ul class="en">
           <li><strong>Automated Curtain System:</strong> timed curtain with music playback using
               Arduino, a DC-DC converter and DFPlayer.</li>
           <li><strong>Terrain-Crossing Robot:</strong> assembled and iterated the structure;
               built the lightest robot in the tutorial group.</li>
+        </ul>
+        <ul class="zh">
+          <li><strong>自动窗帘系统：</strong>用 Arduino、DC-DC 变换器和 DFPlayer 实现定时开合和音乐播放。</li>
+          <li><strong>地形穿越机器人：</strong>负责结构的组装和迭代，做出了所在辅导班里最轻的机器人。</li>
         </ul>
       </article>
     </section>
 
     <!-- ========== Leadership ========== -->
     <section id="leadership">
-      <h2>Leadership &amp; Activities</h2>
-      <ul class="plain-list">
+      <h2><span class="en">Leadership &amp; Activities</span><span class="zh">领导力与课外活动</span></h2>
+      <ul class="plain-list en">
         <li><strong>Leader, Valour House Esports Interest Group</strong> (Aug 2025 – present):
             run the group, planning weekly activities and the Open House booth.</li>
         <li><strong>Member, Activities Department, NUS Chinese Society</strong> (Aug 2025 – present).</li>
         <li>30+ hours of community service in Singapore.</li>
       </ul>
+      <ul class="plain-list zh">
+        <li><strong>Valour House 电竞兴趣小组 负责人</strong>（2025.08 – 至今）：运营整个小组，策划每周活动和开放日展位。</li>
+        <li><strong>新加坡国立大学中文学会 活动部成员</strong>（2025.08 – 至今）。</li>
+        <li>在新加坡参与社区服务 30 小时以上。</li>
+      </ul>
     </section>
 
     <!-- ========== Skills ========== -->
     <section id="skills">
-      <h2>Skills</h2>
+      <h2><span class="en">Skills</span><span class="zh">技能</span></h2>
       <!-- <dl> 是"名词 + 解释"的列表：<dt> 是名词，<dd> 是对应的内容 -->
-      <dl class="skills">
+      <dl class="skills en">
         <dt>Embedded &amp; hardware</dt>
         <dd>STM32, Arduino; sensor interfacing, interrupt programming; circuit prototyping and debugging</dd>
         <dt>Programming &amp; software</dt>
@@ -227,16 +305,27 @@
         <dt>Certifications</dt>
         <dd>Certified First Aider, 1-Star Kayaker</dd>
       </dl>
+      <dl class="skills zh">
+        <dt>嵌入式与硬件</dt>
+        <dd>STM32、Arduino；传感器接口、中断编程；电路搭建与调试</dd>
+        <dt>编程与软件</dt>
+        <dd>C、C++、Python、MATLAB；点云查看（Linux）、AutoCAD</dd>
+        <dt>语言</dt>
+        <dd>中文（母语）、英语（雅思 7.5）</dd>
+        <dt>证书</dt>
+        <dd>急救员证书、皮划艇一星证书</dd>
+      </dl>
     </section>
 
     <!-- ========== Contact ========== -->
     <section id="contact">
-      <h2>Contact</h2>
-      <p>The best way to reach me is by email.</p>
+      <h2><span class="en">Contact</span><span class="zh">联系方式</span></h2>
+      <p class="en">The best way to reach me is by email.</p>
+      <p class="zh">欢迎通过邮件联系我。</p>
       <!-- mailto: 开头的链接，点了会打开邮件软件 -->
       <ul class="plain-list">
-        <li>Email: <a href="mailto:e1591016@u.nus.edu">e1591016@u.nus.edu</a></li>
-        <li>GitHub: <a href="https://github.com/zhaodingjia-Justin">github.com/zhaodingjia-Justin</a></li>
+        <li><span class="en">Email: </span><span class="zh">邮箱：</span><a href="mailto:e1591016@u.nus.edu">e1591016@u.nus.edu</a></li>
+        <li>GitHub<span class="en">: </span><span class="zh">：</span><a href="https://github.com/zhaodingjia-Justin">github.com/zhaodingjia-Justin</a></li>
       </ul>
     </section>
 
@@ -244,7 +333,8 @@
 
   <!-- ========== 页脚 ========== -->
   <footer class="footer">
-    <p>© 2026 Justin Zhao Dingjia · Last updated December 2026</p>
+    <p class="en">© 2026 Justin Zhao Dingjia · Last updated December 2026</p>
+    <p class="zh">© 2026 赵玎佳 · 最后更新于 2026 年 12 月</p>
   </footer>
 
 </body>

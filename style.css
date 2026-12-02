@@ -42,6 +42,14 @@ body {
 a { color: var(--accent); }
 a:hover { text-decoration-thickness: 2px; }   /* 鼠标移上去时下划线变粗 */
 
+/* ---------- 2.5 中英文切换 ---------- */
+/* <html data-lang="en"> 时，隐藏所有 class="zh" 的元素；data-lang="zh" 时反过来。
+   display: none = 完全不显示。!important = 这条规则优先级最高，不会被后面的样式盖掉 */
+html[data-lang="en"] .zh,
+html[data-lang="zh"] .en {
+  display: none !important;
+}
+
 /* ---------- 3. 顶部导航栏 ---------- */
 .nav {
   position: sticky;       /* 滚动时固定在顶部 */
@@ -67,6 +75,7 @@ a:hover { text-decoration-thickness: 2px; }   /* 鼠标移上去时下划线变�
 .nav-links {
   display: flex;
   gap: 20px;
+  margin-left: auto;      /* 把链接和按钮一起推到右边 */
   overflow-x: auto;       /* 手机上放不下时可以左右滑动 */
 }
 
@@ -77,6 +86,25 @@ a:hover { text-decoration-thickness: 2px; }   /* 鼠标移上去时下划线变�
   white-space: nowrap;
 }
 .nav-links a:hover { color: var(--accent); }
+
+/* 语言切换按钮 */
+.lang-btn {
+  flex-shrink: 0;         /* 手机上空间不够时，按钮不被挤扁 */
+  min-width: 52px;
+  padding: 5px 12px;
+  background: var(--card);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;   /* 胶囊形 */
+  font: inherit;          /* 按钮默认字体和页面不一样，这里让它跟随页面 */
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;        /* 鼠标移上去变成小手 */
+}
+.lang-btn:hover {         /* 鼠标移上去时反色 */
+  background: var(--accent);
+  color: #fff;
+}
 
 /* ---------- 4. 页头（名字那一块） ---------- */
 .hero,
@@ -106,7 +134,7 @@ h1 {
   font-weight: 700;
 }
 
-.zh-name {
+.alt-name {
   margin-left: 8px;
   color: var(--muted);
   font-size: 0.5em;       /* 是 h1 字号的一半 */
@@ -117,6 +145,11 @@ h1 {
 .hero-intro {
   margin: 0;
   font-size: 19px;
+}
+
+/* 中文页面的大标题改用黑体（中文衬线字体在 Windows 上加粗后不好看） */
+html[data-lang="zh"] h1 {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
 /* 文字和照片并排 */
