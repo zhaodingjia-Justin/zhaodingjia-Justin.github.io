@@ -43,17 +43,21 @@
 
   <!-- ========== 页头：名字和一句话介绍 ========== -->
   <header class="hero" id="top">
-    <p class="hero-label">Electrical Engineering · National University of Singapore</p>
-    <h1>Justin Zhao Dingjia <span class="zh-name">赵玎佳</span></h1>
-    <p class="hero-intro">
-      I am a second-year Electrical Engineering undergraduate at NUS, working towards
-      robotics and embodied AI. I like building things that sense and move: embedded
-      firmware, sensor systems, and the hardware behind autonomous driving.
-    </p>
-
-    <!-- 想加照片的话：把照片文件（比如 photo.jpg）放进这个文件夹，
-         然后把下面这一行最外层的注释符号去掉即可 -->
-    <!-- <img class="hero-photo" src="photo.jpg" alt="Portrait of Justin Zhao Dingjia"> -->
+    <!-- hero-top 把"文字"和"照片"并排放：左边文字，右边照片（手机上会变成上下排） -->
+    <div class="hero-top">
+      <div class="hero-text">
+        <p class="hero-label">Electrical Engineering · National University of Singapore</p>
+        <h1>Justin Zhao Dingjia <span class="zh-name">赵玎佳</span></h1>
+        <p class="hero-intro">
+          I am a second-year Electrical Engineering undergraduate at NUS, working towards
+          robotics and embodied AI. I like building things that sense and move: embedded
+          firmware, sensor systems, and the hardware behind autonomous driving.
+        </p>
+      </div>
+      <!-- 照片：src 是图片文件名，alt 是图片加载不出来时显示的文字。
+           photo.jpg 是从原图裁成正方形并压缩过的版本（原图 1.8MB，网页用太大） -->
+      <img class="hero-photo" src="photo.jpg" alt="Portrait of Justin Zhao Dingjia" width="160" height="160">
+    </div>
 
     <!-- 几个关键信息，做成一排小卡片 -->
     <ul class="facts">

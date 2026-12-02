@@ -115,17 +115,29 @@ h1 {
 }
 
 .hero-intro {
-  max-width: 640px;
-  margin: 0 0 32px;
+  margin: 0;
   font-size: 19px;
 }
 
+/* 文字和照片并排 */
+.hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.hero-text { flex: 1; }   /* 文字占掉照片以外的全部宽度 */
+
 .hero-photo {
-  width: 140px;
-  height: 140px;
-  object-fit: cover;      /* 照片裁成正方形而不变形 */
-  border-radius: 50%;     /* 50% = 圆形 */
-  margin-bottom: 28px;
+  flex-shrink: 0;         /* 空间不够时照片不被压扁 */
+  width: 160px;
+  height: 160px;
+  margin-top: 8px;
+  object-fit: cover;      /* 照片填满方框而不变形 */
+  border-radius: 50%;     /* 50% = 圆形；改成 12px 就是圆角方形 */
+  border: 1px solid var(--line);
 }
 
 /* 关键信息的小卡片 */
@@ -262,6 +274,8 @@ h3 {
   body { font-size: 16px; }
   .hero { padding-top: 44px; }
   .hero-intro { font-size: 17px; }
+  .hero-top { flex-direction: column-reverse; gap: 20px; }   /* 手机上照片在上、文字在下 */
+  .hero-photo { width: 120px; height: 120px; margin-top: 0; }
   .facts { grid-template-columns: repeat(2, 1fr); }   /* 小卡片改成一行 2 个 */
   .skills { grid-template-columns: 1fr; gap: 2px; }   /* 技能表改成上下排 */
   .skills dd { margin-bottom: 12px; }
