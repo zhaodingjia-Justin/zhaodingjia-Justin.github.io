@@ -1,0 +1,269 @@
+/*
+  ============================================================
+  这是网站的"外观"文件 (CSS)。
+  读法：
+    选择器 { 属性: 值; }
+    选择器决定"给谁上样式"：
+      h2        —— 所有 <h2> 标签
+      .entry    —— 所有 class="entry" 的元素（前面有个点）
+      .nav a    —— class="nav" 里面的所有 <a>
+  像这样被 斜杠星号 包住的文字是注释，浏览器会忽略。
+  建议的练习：改一个值、保存、刷新，看看哪里变了。
+  ============================================================
+*/
+
+/* ---------- 1. 全站变量：想换配色，只改这里 ---------- */
+:root {
+  --bg: #fbfaf7;          /* 页面背景：暖白 */
+  --text: #1f2430;        /* 正文文字：深灰蓝 */
+  --muted: #667085;       /* 次要文字：灰 */
+  --accent: #1d4e89;      /* 主题色：深蓝（和你简历的蓝色一致） */
+  --line: #e2e0da;        /* 分割线颜色 */
+  --card: #ffffff;        /* 卡片背景 */
+  --width: 780px;         /* 内容区最大宽度 */
+}
+
+/* ---------- 2. 基础设置 ---------- */
+* { box-sizing: border-box; }   /* 让宽度计算包含内边距，排版更好算 */
+
+html { scroll-behavior: smooth; }   /* 点导航时平滑滚动，而不是瞬间跳过去 */
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  /* 字体：用电脑/手机自带的字体，不从国外服务器加载，国内打开也快 */
+  font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial,
+               "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 17px;
+  line-height: 1.65;      /* 行距：字号的 1.65 倍 */
+}
+
+a { color: var(--accent); }
+a:hover { text-decoration-thickness: 2px; }   /* 鼠标移上去时下划线变粗 */
+
+/* ---------- 3. 顶部导航栏 ---------- */
+.nav {
+  position: sticky;       /* 滚动时固定在顶部 */
+  top: 0;
+  z-index: 10;            /* 保证盖在其他内容上面 */
+  display: flex;          /* 让里面的东西横向排列 */
+  justify-content: space-between;   /* 名字靠左，链接靠右 */
+  align-items: center;
+  gap: 16px;
+  padding: 12px max(20px, calc((100% - var(--width)) / 2));   /* 左右留白，和内容区对齐 */
+  background: rgba(251, 250, 247, 0.92);   /* 半透明背景 */
+  backdrop-filter: blur(8px);              /* 毛玻璃效果 */
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-name {
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;    /* 名字不换行 */
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;       /* 手机上放不下时可以左右滑动 */
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.nav-links a:hover { color: var(--accent); }
+
+/* ---------- 4. 页头（名字那一块） ---------- */
+.hero,
+main,
+.footer {
+  max-width: var(--width);
+  margin: 0 auto;         /* 左右 auto = 水平居中 */
+  padding: 0 20px;
+}
+
+.hero { padding-top: 72px; padding-bottom: 24px; }
+
+.hero-label {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;       /* 字间距稍微拉开 */
+  text-transform: uppercase;    /* 全部大写 */
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;   /* 标题用衬线字体，更有学术感 */
+  font-size: clamp(34px, 6vw, 52px);   /* 字号随屏幕宽度变化，最小 34 最大 52 */
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.zh-name {
+  margin-left: 8px;
+  color: var(--muted);
+  font-size: 0.5em;       /* 是 h1 字号的一半 */
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.hero-intro {
+  max-width: 640px;
+  margin: 0 0 32px;
+  font-size: 19px;
+}
+
+.hero-photo {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;      /* 照片裁成正方形而不变形 */
+  border-radius: 50%;     /* 50% = 圆形 */
+  margin-bottom: 28px;
+}
+
+/* 关键信息的小卡片 */
+.facts {
+  display: grid;                                   /* 网格布局 */
+  grid-template-columns: repeat(4, 1fr);           /* 一行 4 列，等宽 */
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;       /* 去掉列表前面的小圆点 */
+}
+
+.facts li {
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;     /* 圆角 */
+}
+
+.fact-value {
+  display: block;         /* 独占一行 */
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.fact-label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- 5. 各个区块 ---------- */
+section {
+  padding-top: 56px;
+  scroll-margin-top: 40px;   /* 点导航跳过来时，别被顶部导航栏挡住 */
+}
+
+h2 {
+  margin: 0 0 20px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent);
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+section > p { margin: 0 0 14px; }
+
+/* ---------- 6. 每一条经历 ---------- */
+.entry { margin-bottom: 28px; }
+
+.entry-head {
+  display: flex;
+  justify-content: space-between;   /* 标题靠左，时间靠右 */
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;        /* 放不下时时间自动换到下一行 */
+}
+
+h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.entry-date {
+  color: var(--muted);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.entry-sub {
+  margin: 2px 0 8px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.entry ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.entry li { margin-bottom: 6px; }
+
+/* 技术标签 */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+}
+
+.tags span {
+  padding: 2px 10px;
+  background: #eaf0f7;
+  color: var(--accent);
+  border-radius: 999px;   /* 很大的圆角 = 胶囊形 */
+  font-size: 13px;
+}
+
+/* 普通列表（Leadership、Contact 用） */
+.plain-list {
+  margin: 0;
+  padding-left: 20px;
+}
+.plain-list li { margin-bottom: 8px; }
+
+/* ---------- 7. 技能表 ---------- */
+.skills {
+  display: grid;
+  grid-template-columns: 200px 1fr;   /* 左列固定 200px，右列占剩下的 */
+  gap: 10px 20px;
+  margin: 0;
+}
+
+.skills dt { font-weight: 700; }
+.skills dd { margin: 0; }
+
+/* ---------- 8. 页脚 ---------- */
+.footer {
+  margin-top: 72px;
+  padding-top: 20px;
+  padding-bottom: 40px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- 9. 手机适配 ---------- */
+/* @media 的意思：只有屏幕宽度不超过 640px 时，下面的样式才生效 */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .hero { padding-top: 44px; }
+  .hero-intro { font-size: 17px; }
+  .facts { grid-template-columns: repeat(2, 1fr); }   /* 小卡片改成一行 2 个 */
+  .skills { grid-template-columns: 1fr; gap: 2px; }   /* 技能表改成上下排 */
+  .skills dd { margin-bottom: 12px; }
+  .nav-links { gap: 16px; }
+}

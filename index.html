@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  这是网站的"内容"文件 (HTML)。
+  读法：
+    <标签> 内容 </标签>   —— 一对标签包住一段内容，标签名决定它是什么
+    <h1> ~ <h3>  标题（数字越小越大）
+    <p>          段落
+    <ul><li>     无序列表，每个 <li> 是一条
+    <a href="…"> 链接，href 是要跳转的地址
+    <section>    页面里的一个大区块
+    class="…"    给元素起名字，style.css 靠这个名字来给它上样式
+  像这样被 <!- - 和 - -> 包住的文字是"注释"，只给人看，浏览器会忽略。
+  改完保存，在浏览器里刷新就能看到效果。
+  ============================================================
+-->
+<html lang="en">
+
+<head>
+  <!-- head 里的东西不显示在页面上，是给浏览器和搜索引擎看的设置 -->
+  <meta charset="UTF-8">                                   <!-- 文字编码，保证中文不乱码 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- 让页面适配手机屏幕 -->
+  <title>Justin Zhao Dingjia · NUS Electrical Engineering</title>          <!-- 浏览器标签页上的文字 -->
+  <meta name="description" content="Justin Zhao Dingjia, Electrical Engineering undergraduate at the National University of Singapore, interested in robotics and embodied AI.">  <!-- 搜索结果里显示的简介 -->
+  <link rel="stylesheet" href="style.css">                 <!-- 引入样式文件 style.css -->
+</head>
+
+<body>
+
+  <!-- ========== 顶部导航栏 ========== -->
+  <!-- href="#about" 表示跳到本页里 id="about" 的那个区块 -->
+  <nav class="nav">
+    <a class="nav-name" href="#top">Justin Zhao</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ========== 页头：名字和一句话介绍 ========== -->
+  <header class="hero" id="top">
+    <p class="hero-label">Electrical Engineering · National University of Singapore</p>
+    <h1>Justin Zhao Dingjia <span class="zh-name">赵玎佳</span></h1>
+    <p class="hero-intro">
+      I am a second-year Electrical Engineering undergraduate at NUS, working towards
+      robotics and embodied AI. I like building things that sense and move: embedded
+      firmware, sensor systems, and the hardware behind autonomous driving.
+    </p>
+
+    <!-- 想加照片的话：把照片文件（比如 photo.jpg）放进这个文件夹，
+         然后把下面这一行最外层的注释符号去掉即可 -->
+    <!-- <img class="hero-photo" src="photo.jpg" alt="Portrait of Justin Zhao Dingjia"> -->
+
+    <!-- 几个关键信息，做成一排小卡片 -->
+    <ul class="facts">
+      <li><span class="fact-value">4.69 / 5.00</span><span class="fact-label">Cumulative GPA</span></li>
+      <li><span class="fact-value">Robotics</span><span class="fact-label">Planned specialisation</span></li>
+      <li><span class="fact-value">Applied AI</span><span class="fact-label">Planned minor</span></li>
+      <li><span class="fact-value">May 2029</span><span class="fact-label">Expected graduation</span></li>
+    </ul>
+  </header>
+
+  <main>
+
+    <!-- ========== About ========== -->
+    <section id="about">
+      <h2>About</h2>
+      <p>
+        My interests are robotics, embodied AI, autonomous driving hardware and embedded
+        systems. In summer 2026 I interned at Great Wall Motor, where I tested automotive
+        LiDARs from three suppliers and delivered the comparison report used for the
+        department's selection. At NUS I have led course project teams and written
+        firmware for STM32 and Arduino platforms.
+      </p>
+      <p>
+        I plan to pursue graduate research in robotics after my degree, and I am looking
+        for opportunities to join a research group as an undergraduate.
+      </p>
+    </section>
+
+    <!-- ========== Education ========== -->
+    <!-- 每一条经历都是一个 <article class="entry">，结构相同：
+         标题行（左边名称，右边时间）+ 副标题 + 要点列表。
+         以后要新增一条，复制一整个 <article>…</article> 再改里面的字就行 -->
+    <section id="education">
+      <h2>Education</h2>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3>National University of Singapore</h3>
+          <span class="entry-date">Aug 2025 – May 2029 (expected)</span>
+        </div>
+        <p class="entry-sub">B.Eng. (Electrical Engineering), Honours</p>
+        <ul>
+          <li>GPA 4.69 / 5.00 (Highest Distinction threshold: 4.50).</li>
+          <li>Planned Robotics Specialisation and Minor in Applied AI.</li>
+          <li>Coursework: EE Principles and Practice I &amp; II (A, A), Engineering Calculus (A);
+              in progress: Microcontroller Programming, Signals and Systems, Machine Learning.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Zhejiang University</h3>
+          <span class="entry-date">Summer 2026</span>
+        </div>
+        <p class="entry-sub">Summer school, credits transferred to NUS</p>
+        <ul>
+          <li>Digital Logic Circuits and Engineering Electromagnetics.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Zhicheng Private School, Singapore</h3>
+          <span class="entry-date">2023 – 2024</span>
+        </div>
+        <p class="entry-sub">Cambridge A-Level · Principal's Scholarship (SGD 80,000)</p>
+        <ul>
+          <li>A* in Mathematics, Accounting and Chinese; A in Physics.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ========== Experience ========== -->
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Great Wall Motor Company Limited</h3>
+          <span class="entry-date">May 2026 – Jun 2026</span>
+        </div>
+        <p class="entry-sub">Development Intern, Intelligent Driving Platform</p>
+        <ul>
+          <li>Supported LiDAR selection: tested products from three suppliers with a Linux
+              point-cloud viewer, comparing detection range, point-cloud density and field of view.</li>
+          <li><strong>Independently delivered a product comparison report on three LiDAR suppliers</strong>
+              to support the department's selection decision.</li>
+          <li>Acted as technical contact for all three suppliers; visited an upstream
+              supplier's factory and cleanroom.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ========== Projects ========== -->
+    <!-- 以后做了 UROP、新的课程项目，就在这里加新的 <article> -->
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Embedded "Drone" Firmware on STM32</h3>
+          <span class="entry-date">Aug 2026 – Nov 2026</span>
+        </div>
+        <p class="entry-sub">EE2028 course project · Team of 2</p>
+        <ul>
+          <li>Developed all firmware in C on an STM32 (ARM Cortex-M4): sensor data acquisition,
+              serial telemetry, alerts and interrupt-driven mode switching.</li>
+          <li>Built flip detection from gyroscope and accelerometer data and fixed missed
+              detections through testing; added a buzzer extension and led the demo.</li>
+        </ul>
+        <!-- 标签：这个项目用到的技术 -->
+        <p class="tags"><span>STM32</span><span>C</span><span>I2C</span><span>UART</span><span>Interrupts</span></p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Smart Parking Gate System</h3>
+          <span class="entry-date">Mar 2026 – Apr 2026</span>
+        </div>
+        <p class="entry-sub">EE2111A course project · Team Leader, team of 6</p>
+        <ul>
+          <li>Led a team of six on design, task allocation and progress; wrote and debugged
+              the main Arduino program.</li>
+          <li>Integrated ultrasonic and IR sensors, a motor driver and an LCD for vehicle
+              detection, gate control and capacity alerts.</li>
+        </ul>
+        <p class="tags"><span>Arduino</span><span>C++</span><span>Sensors</span><span>Motor control</span></p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Other Course Projects</h3>
+          <span class="entry-date">Aug 2025 – Dec 2025</span>
+        </div>
+        <p class="entry-sub">EE1111A / EG1311</p>
+        <ul>
+          <li><strong>Automated Curtain System:</strong> timed curtain with music playback using
+              Arduino, a DC-DC converter and DFPlayer.</li>
+          <li><strong>Terrain-Crossing Robot:</strong> assembled and iterated the structure;
+              built the lightest robot in the tutorial group.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ========== Leadership ========== -->
+    <section id="leadership">
+      <h2>Leadership &amp; Activities</h2>
+      <ul class="plain-list">
+        <li><strong>Leader, Valour House Esports Interest Group</strong> (Aug 2025 – present):
+            run the group, planning weekly activities and the Open House booth.</li>
+        <li><strong>Member, Activities Department, NUS Chinese Society</strong> (Aug 2025 – present).</li>
+        <li>30+ hours of community service in Singapore.</li>
+      </ul>
+    </section>
+
+    <!-- ========== Skills ========== -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <!-- <dl> 是"名词 + 解释"的列表：<dt> 是名词，<dd> 是对应的内容 -->
+      <dl class="skills">
+        <dt>Embedded &amp; hardware</dt>
+        <dd>STM32, Arduino; sensor interfacing, interrupt programming; circuit prototyping and debugging</dd>
+        <dt>Programming &amp; software</dt>
+        <dd>C, C++, Python, MATLAB; point-cloud viewing (Linux), AutoCAD</dd>
+        <dt>Languages</dt>
+        <dd>Chinese (native), English (IELTS 7.5)</dd>
+        <dt>Certifications</dt>
+        <dd>Certified First Aider, 1-Star Kayaker</dd>
+      </dl>
+    </section>
+
+    <!-- ========== Contact ========== -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>The best way to reach me is by email.</p>
+      <!-- mailto: 开头的链接，点了会打开邮件软件 -->
+      <ul class="plain-list">
+        <li>Email: <a href="mailto:e1591016@u.nus.edu">e1591016@u.nus.edu</a></li>
+        <li>GitHub: <a href="https://github.com/zhaodingjia-Justin">github.com/zhaodingjia-Justin</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ========== 页脚 ========== -->
+  <footer class="footer">
+    <p>© 2026 Justin Zhao Dingjia · Last updated December 2026</p>
+  </footer>
+
+</body>
+</html>
